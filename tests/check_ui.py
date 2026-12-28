@@ -23,7 +23,7 @@ with sync_playwright() as p:
     page.set_default_timeout(8000)
     page.add_init_script(
         """window.prefs={};window.sourceRows=[];window.requests=[];
- window.chrome.webview={
+ window.chrome ||= {}; window.chrome.webview={
   addEventListener:(type,fn)=>window.notify=msg=>fn({data:msg}),
   postMessage:({cmd,value:v})=>{
    requests.push([cmd,v]);
