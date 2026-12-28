@@ -1,0 +1,81 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64 · Installer and tests
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check NSIS
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE) { throw 'NSIS installation failed' }
+          }
+      - name: Build .NET Framework app and run native storage tests
+        shell: powershell
+        run: .\build.ps1
+      - name: Verify the contents of the installer
+        shell: pwsh
+        run: |
+          python tests/verify.py
+          if ($LASTEXITCODE) { throw 'Unexpected installer contents' }
+          $hash = (Get-FileHash TimeCore-Setup-x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  TimeCore-Setup-x64.exe" | Set-Content -Encoding ascii SHA256SUMS.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: github.event_name != 'pull_request'
+        with:
+          name: TimeCore-Windows-x64
+          path: |
+            TimeCore-Setup-x64.exe
+            SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  interface:
+    name: Chromium · UI and browser extension
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: node tests/check_ext.js
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/check_ui.py
+
+  release:
+    name: Publish initial v1.0.0 preview
+    if: github.repository == 'artem222222p-cloud/TimeCore' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Publish Time Core 1.0'
+    needs: [windows, interface]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n TimeCore-Windows-x64
+          sha256sum -c SHA256SUMS.txt
+          gh release create v1.0.0 TimeCore-Setup-x64.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Time Core 1.0.0 · Windows 11 x64' --notes 'Скачайте TimeCore-Setup-x64.exe из Assets. Предварительная версия, установщик без цифровой подписи.'

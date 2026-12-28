@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Time Core · Сайты",
+  "version": "1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqhwhTIRkt7kCxGvXONUnEEkOePIAnYWcg0X3HeHnhoTtDVnpxzoa5iH8fSRnqjb6QqhjtbIPPGCycsxOO6BxAeJHk0lCVMUOaJhYL2DMrPEpoFrTu3XfgDEoxCotkWkvidml6Gu8dNslXeESk2BT1b3JRWeZB6aJkDHuOOlWTPY8PqL6rHp8q4YzwbXdLGf3hX3ohNRiM4o5/aQVHhiaGPBr4a6cqQpvw5C9sUpSm6vLTssO8Rb8olfxJ1acEm7EVPGbdg3EFRixu3yzW/ixU2T+u/97KVsTMRklceRz+0oSCFSyYy4Z1QbnkwaX5XiCNI+AE0iHADCdDC+OCS+e9QIDAQAB",
+  "permissions": [
+    "tabs",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "site.js"
+  }
+}

@@ -1,0 +1,50 @@
+# Local build products and dependency cache
+/dist/
+/packages/
+/bin/
+/obj/
+/build/
+/artifacts/
+/TestResults/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.zip
+*.7z
+*.log
+
+# User history, databases (including journals), exports and profiles
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.csv
+*.bak
+*.dmp
+**/WebView/
+**/User Data/
+**/Data/
+
+# Local config, signing credentials and editors
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.snk
+*.p12
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

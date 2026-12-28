@@ -1,0 +1,46 @@
+name: Сообщить об ошибке
+description: Что-то не запускается, отображается или считается неправильно
+title: "[Ошибка] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Заявка будет публичной. Не прикладывай базу, экспорт статистики и скриншоты с личной историей.
+        Если проблема касается безопасности, смотри SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Версия Time Core и Windows
+      placeholder: Time Core 1.0.0, Windows 11 x64 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Где возникла проблема?
+      options:
+        - Установка или запуск
+        - Статистика и даты
+        - Трей, автозапуск или виджет
+        - Расширение Chrome или Edge
+        - Интерфейс и настройки
+        - Экспорт и восстановление
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить?
+      placeholder: |
+        1. Открываю Блокнот на 20 секунд.
+        2. Перехожу в «Обзор» и выбираю «Сегодня».
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Что ожидалось и что получилось?
+      description: Для проблем с расширением укажи браузер и версию. Адреса сайтов не нужны.
+    validations:
+      required: true

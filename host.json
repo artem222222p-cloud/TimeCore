@@ -1,0 +1,7 @@
+{
+  "name": "app.timecore.local",
+  "description": "Time Core desktop bridge",
+  "path": "TimeCore.Sites.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://daldncikabeabhdncpelhfjbkalpkkdf/"]
+}
